@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="0;url=index.php">
+    <title>Redirecting…</title>
+</head>
+<script>
+    const container = document.querySelector('.categories');
+    const items = document.querySelectorAll('.category');
+    const counter = document.getElementById('categoryCounter');
+  
+    let index = 0;
+    const total = items.length;
+  
+    function getItemWidth() {
+      const style = window.getComputedStyle(container);
+      const gap = parseInt(style.columnGap || style.gap || 0);
+      return items[0].offsetWidth + gap;
+    }
+  
+    function updateCounter() {
+      counter.textContent = `${index + 1}/${total}`;
+    }
+  
+    function scrollToNext() {
+      const itemWidth = getItemWidth();
+  
+      index++;
+  
+      if (index >= total) {
+        index = 0;
+        container.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        container.scrollBy({ left: itemWidth, behavior: 'smooth' });
+      }
+  
+      updateCounter();
+    }
+  
+    updateCounter();
+  
+    let interval = setInterval(scrollToNext, 5000);
+  
+    // Pause on hover (important UX)
+    container.addEventListener('mouseenter', () => clearInterval(interval));
+    container.addEventListener('mouseleave', () => {
+      interval = setInterval(scrollToNext, 5000);
+    });
+  </script>
+<body>
+    <p>If you are not redirected, open <a href="index.php">index.php</a> (PHP homepage).</p>
+</body>
+</html>
